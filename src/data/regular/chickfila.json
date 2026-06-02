@@ -1,0 +1,36 @@
+{
+  "storeSlug": "chickfila",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Friday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "hours": "6:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Sunday",
+      "hours": "Closed"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.chick-fil-a.com/locations",
+  "lastVerified": "2026-05-31"
+}

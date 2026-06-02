@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "memorial-day",
+    "name": "Memorial Day",
+    "date": "last-monday-of-may",
+    "dateDisplay": "May 25, 2026",
+    "year": 2026,
+    "priority": "P0",
+    "description": "Memorial Day is a federal holiday in the United States for honoring and mourning the military personnel who have died in the performance of their military duties. It is observed on the last Monday of May."
+  },
+  {
+    "slug": "independence-day",
+    "name": "Independence Day",
+    "date": "07-04",
+    "dateDisplay": "July 4, 2026",
+    "year": 2026,
+    "priority": "P1",
+    "description": "Independence Day, also known as the Fourth of July, is a federal holiday commemorating the adoption of the Declaration of Independence on July 4, 1776."
+  },
+  {
+    "slug": "labor-day",
+    "name": "Labor Day",
+    "date": "first-monday-of-september",
+    "dateDisplay": "September 7, 2026",
+    "year": 2026,
+    "priority": "P1",
+    "description": "Labor Day is a federal holiday honoring the American labor movement and the contributions of workers. It is observed on the first Monday of September."
+  },
+  {
+    "slug": "thanksgiving",
+    "name": "Thanksgiving",
+    "date": "fourth-thursday-of-november",
+    "dateDisplay": "November 26, 2026",
+    "year": 2026,
+    "priority": "P0",
+    "description": "Thanksgiving is a federal holiday on the fourth Thursday of November. It originated as a harvest festival and is one of the biggest travel and shopping weekends of the year."
+  },
+  {
+    "slug": "christmas",
+    "name": "Christmas Day",
+    "date": "12-25",
+    "dateDisplay": "December 25, 2026",
+    "year": 2026,
+    "priority": "P0",
+    "description": "Christmas Day is a federal holiday celebrating the birth of Jesus Christ. Most businesses, stores, and restaurants are closed or operate on reduced hours."
+  },
+  {
+    "slug": "new-years-day",
+    "name": "New Year's Day",
+    "date": "01-01",
+    "dateDisplay": "January 1, 2027",
+    "year": 2027,
+    "priority": "P1",
+    "description": "New Year's Day is a federal holiday celebrated on January 1st, marking the beginning of the new year. Many businesses operate on reduced hours or are closed."
+  },
+  {
+    "slug": "easter",
+    "name": "Easter Sunday",
+    "date": "variable",
+    "dateDisplay": "April 5, 2026",
+    "year": 2026,
+    "priority": "P2",
+    "description": "Easter Sunday is a Christian holiday celebrating the resurrection of Jesus Christ. The date varies each year. Many retail stores are open, but most restaurants and grocery stores may have reduced hours."
+  },
+  {
+    "slug": "presidents-day",
+    "name": "Presidents' Day",
+    "date": "third-monday-of-february",
+    "dateDisplay": "February 16, 2026",
+    "year": 2026,
+    "priority": "P2",
+    "description": "Presidents' Day is a federal holiday celebrated on the third Monday of February. Most retail stores and restaurants remain open, often with special sales events."
+  }
+]

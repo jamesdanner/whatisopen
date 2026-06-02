@@ -1,0 +1,36 @@
+{
+  "storeSlug": "mcdonalds",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "5:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "5:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "5:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "hours": "5:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Friday",
+      "hours": "5:00 AM - 12:00 AM"
+    },
+    {
+      "day": "Saturday",
+      "hours": "5:00 AM - 12:00 AM"
+    },
+    {
+      "day": "Sunday",
+      "hours": "5:00 AM - 11:00 PM"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.mcdonalds.com/us/en-us/restaurant-locator.html",
+  "lastVerified": "2026-05-31"
+}

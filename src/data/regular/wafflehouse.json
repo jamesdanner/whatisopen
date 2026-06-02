@@ -1,0 +1,36 @@
+{
+  "storeSlug": "wafflehouse",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Thursday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Friday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Saturday",
+      "hours": "24 hours"
+    },
+    {
+      "day": "Sunday",
+      "hours": "24 hours"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.wafflehouse.com/locations",
+  "lastVerified": "2026-05-31"
+}

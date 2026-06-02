@@ -1,0 +1,36 @@
+{
+  "storeSlug": "dunkin",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Friday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "hours": "5:00 AM - 8:00 PM"
+    },
+    {
+      "day": "Sunday",
+      "hours": "6:00 AM - 8:00 PM"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.dunkindonuts.com/en/locations",
+  "lastVerified": "2026-05-31"
+}

@@ -1,0 +1,36 @@
+{
+  "storeSlug": "starbucks",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "5:00 AM - 9:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "5:00 AM - 9:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "5:00 AM - 9:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "hours": "5:00 AM - 9:00 PM"
+    },
+    {
+      "day": "Friday",
+      "hours": "5:00 AM - 10:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "hours": "5:30 AM - 10:00 PM"
+    },
+    {
+      "day": "Sunday",
+      "hours": "5:30 AM - 9:00 PM"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.starbucks.com/store-locator",
+  "lastVerified": "2026-05-31"
+}

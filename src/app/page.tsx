@@ -1,101 +1,117 @@
-import Image from "next/image";
+import { getHolidays } from "@/lib/getHolidayHours";
+import HolidayCard from "@/components/HolidayCard";
 
-export default function Home() {
+function getCountdown(dateDisplay: string): string {
+  const target = new Date(dateDisplay);
+  const now = new Date();
+  const diff = target.getTime() - now.getTime();
+
+  if (diff <= 0) return "Today";
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  if (days === 1) return "Tomorrow";
+  return `${days} days away`;
+}
+
+export default function HomePage() {
+  const holidays = getHolidays();
+
+  const upcoming = holidays.filter((h) => {
+    const d = new Date(h.dateDisplay);
+    return d >= new Date(new Date().toDateString());
+  });
+
+  const past = holidays.filter((h) => {
+    const d = new Date(h.dateDisplay);
+    return d < new Date(new Date().toDateString());
+  });
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      {/* Hero */}
+      <section className="relative py-12 sm:py-24 text-center hero-gradient hero-grid">
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 bg-blue-50/80 backdrop-blur-sm text-blue-700 rounded-full px-3 sm:px-4 py-1.5 text-xs font-semibold mb-6 sm:mb-8 badge-shadow border border-blue-100/60">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 status-dot-pulse" />
+            Updated for {new Date().getFullYear()}
+          </div>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+            What&apos;s Open on{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
+              Holidays
+            </span>
+            ?
+          </h1>
+          <p className="mt-4 sm:mt-5 text-base sm:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+            Check store and restaurant hours for every major U.S. holiday.
+            <span className="text-slate-400"> One search replaces ten.</span>
+          </p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          {/* Quick jump for next holiday */}
+          {upcoming.length > 0 && (
+            <div className="mt-6 sm:mt-8">
+              <a
+                href={`/${upcoming[0].slug}`}
+                className="inline-flex items-center gap-2 bg-slate-900 text-white rounded-full px-4 sm:px-5 py-2.5 text-sm font-semibold hover:bg-slate-800 active:bg-slate-700 transition-colors shadow-lg shadow-slate-900/10"
+              >
+                <span className="w-2 h-2 rounded-full bg-green-400 status-dot-pulse" />
+                <span className="truncate">Next: {upcoming[0].name} — {getCountdown(upcoming[0].dateDisplay)}</span>
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          )}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Upcoming holidays */}
+      {upcoming.length > 0 && (
+        <section className="mb-12 sm:mb-16 mt-4">
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                Upcoming Holidays
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Plan ahead for store hours
+              </p>
+            </div>
+            <span className="text-xs text-slate-400 font-semibold bg-slate-50 px-2.5 py-1 rounded-full">
+              {upcoming.length} holidays
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 stagger-children">
+            {upcoming.map((holiday) => (
+              <HolidayCard key={holiday.slug} holiday={holiday} countdown={getCountdown(holiday.dateDisplay)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Past holidays */}
+      {past.length > 0 && (
+        <section className="mb-8 sm:mb-12">
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                Past Holidays
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Reference hours from previous dates
+              </p>
+            </div>
+            <span className="text-xs text-slate-400 font-semibold bg-slate-50 px-2.5 py-1 rounded-full">
+              {past.length} holidays
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {past.map((holiday) => (
+              <HolidayCard key={holiday.slug} holiday={holiday} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

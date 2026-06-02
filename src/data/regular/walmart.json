@@ -1,0 +1,36 @@
+{
+  "storeSlug": "walmart",
+  "weeklyHours": [
+    {
+      "day": "Monday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Tuesday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Friday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "hours": "6:00 AM - 11:00 PM"
+    },
+    {
+      "day": "Sunday",
+      "hours": "6:00 AM - 11:00 PM"
+    }
+  ],
+  "source": "ai-generated",
+  "sourceUrl": "https://www.walmart.com/store/finder",
+  "lastVerified": "2026-05-31"
+}
