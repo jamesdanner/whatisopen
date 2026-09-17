@@ -4,7 +4,7 @@
 
 ```
 SSH: ssh root@119.91.213.104 -p 50022
-密码: S3h-AZYq-:Kkn-5
+密码: [REDACTED 2026-09-17 — 已轮换，凭据请使用密码管理器]
 端口: 3008
 ```
 
@@ -28,13 +28,13 @@ docker save whatisopen-web:amd64 | gzip > /tmp/whatisopen-web-amd64.tar.gz
 ### 3. 上传到服务器
 
 ```bash
-sshpass -p 'S3h-AZYq-:Kkn-5' scp -P 50022 /tmp/whatisopen-web-amd64.tar.gz root@119.91.213.104:/root/
+sshpass -p "$SERVER_PASS" scp -P 50022 /tmp/whatisopen-web-amd64.tar.gz root@119.91.213.104:/root/
 ```
 
 ### 4. 服务器加载镜像并重启容器
 
 ```bash
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 << 'ENDSSH'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 << 'ENDSSH'
 docker load < /root/whatisopen-web-amd64.tar.gz
 docker stop whatisopen && docker rm whatisopen
 docker run -d --name whatisopen -p 3008:3000 --restart unless-stopped whatisopen-web:amd64
@@ -45,7 +45,7 @@ ENDSSH
 
 ```bash
 # 检查容器状态
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 'docker ps --filter "name=whatisopen"'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 'docker ps --filter "name=whatisopen"'
 
 # 检查服务响应
 curl -s -o /dev/null -w "%{http_code}" http://119.91.213.104:3008/
@@ -62,7 +62,7 @@ IMAGE_NAME="whatisopen-web:amd64"
 TAR_FILE="/tmp/whatisopen-web-amd64.tar.gz"
 SERVER="root@119.91.213.104"
 SSH_PORT="50022"
-SSH_PASS="S3h-AZYq-:Kkn-5"
+SSH_PASS="$SERVER_PASS"  # 从环境变量或密码管理器读取，勿硬编码
 
 echo "=== 构建镜像 ==="
 cd "$PROJECT_DIR"
@@ -97,16 +97,16 @@ fi
 
 ```bash
 # 查看容器日志
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 'docker logs whatisopen --tail 100'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 'docker logs whatisopen --tail 100'
 
 # 进入容器
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 'docker exec -it whatisopen sh'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 'docker exec -it whatisopen sh'
 
 # 重启容器
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 'docker restart whatisopen'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 'docker restart whatisopen'
 
 # 停止容器
-sshpass -p 'S3h-AZYq-:Kkn-5' ssh -p 50022 root@119.91.213.104 'docker stop whatisopen'
+sshpass -p "$SERVER_PASS" ssh -p 50022 root@119.91.213.104 'docker stop whatisopen'
 ```
 
 ## 注意事项
