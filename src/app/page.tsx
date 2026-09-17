@@ -1,6 +1,9 @@
 import { getHolidays } from "@/lib/getHolidayHours";
 import HolidayCard from "@/components/HolidayCard";
 
+// Revalidate daily so countdowns and upcoming/past grouping stay current
+export const revalidate = 86400;
+
 function getCountdown(dateDisplay: string): string {
   const target = new Date(dateDisplay);
   const now = new Date();
@@ -28,6 +31,10 @@ export default function HomePage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      {/* Archive notice */}
+      <div className="mt-4 rounded-lg border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-xs sm:text-sm text-amber-800">
+        <strong className="font-semibold">Notice:</strong> This site is no longer actively maintained. Store hours were last reviewed in September 2026 — always confirm with the store before visiting.
+      </div>
       {/* Hero */}
       <section className="relative py-12 sm:py-24 text-center hero-gradient hero-grid">
         <div className="relative z-10">

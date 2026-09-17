@@ -40,7 +40,7 @@ export default function Footer() {
             <h3 className="font-bold text-slate-900 mb-3">Disclaimer</h3>
             <p className="text-slate-400 leading-relaxed">
               Hours may vary by location. Always confirm with your local store
-              before visiting. We update hours as soon as official sources publish them.
+              before visiting. This project is no longer actively maintained — hours shown here were last reviewed in September 2026 and may be out of date.
             </p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function Footer() {
           <div className="flex items-center gap-3 font-medium">
             <span>Store hours for U.S. holidays</span>
             <span className="w-1 h-1 rounded-full bg-slate-300" />
-            <span>Updated daily</span>
+            <span>Archived — no longer updated</span>
           </div>
         </div>
       </div>
